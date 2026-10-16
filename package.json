@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "next build && node --test --test-force-exit --experimental-test-coverage --test-coverage-include=\"src/app/nuntech-auth/**\" --test-coverage-include=src/middleware.ts --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"test/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@types/node": "20.4.1",
