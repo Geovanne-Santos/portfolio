@@ -248,6 +248,13 @@ describe('integração com o resto da app', () => {
     assert.equal(missing.status, 404)
   })
 
+  test('#28b resto do site: Allow-Origin fixo na própria origem, nunca *', async () => {
+    for (const path of ['/', '/sobre', '/projetos', '/nao-existe']) {
+      const res = await request(path, { headers: { Origin: 'https://evil.example' } })
+      assert.equal(res.headers.get('access-control-allow-origin'), 'https://geovanne-meloni.vercel.app', path)
+    }
+  })
+
   test('#29 hash não vaza em 404/204 e respostas 404 são idênticas', async () => {
     const notFounds = await Promise.all([
       request('/nuntech-auth/hash-errado'),

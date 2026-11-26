@@ -24,13 +24,24 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
+const siteOrigin = 'https://geovanne-meloni.vercel.app'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // O redirect de barra final é feito em src/middleware.ts, que isenta /nuntech-auth/*.
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // A CDN da Vercel põe Access-Control-Allow-Origin: * nas respostas estáticas.
+      // Fixar a própria origem sobrescreve o curinga. /nuntech-auth fica de fora porque
+      // tem CORS próprio, restrito à Nuntech (route.ts).
+      {
+        source: '/((?!nuntech-auth).*)',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: siteOrigin }],
+      },
+    ]
   },
 }
 
