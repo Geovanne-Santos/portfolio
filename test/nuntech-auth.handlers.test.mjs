@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import * as route from '../src/app/nuntech-auth/[[...hash]]/route.ts'
 import { middleware, config } from '../src/middleware.ts'
 
-const HASH = '5ff40ff3a44a7003ec17b6875f83ccfcbda6e7731a84d229a77451c5b0faca14'
+const HASH = '330f2aaa9eba9674cf57b7b4bb800c5576cf384b304869d02ab37596796c0439'
 const NUNTECH = 'https://security.nuntech.dev.br'
 const URL_OK = `https://geovanne-meloni.vercel.app/nuntech-auth/${HASH}`
 

@@ -9,7 +9,7 @@ export const runtime = 'nodejs'
 
 const PREFIX = '/nuntech-auth/'
 const NUNTECH_ORIGIN = 'https://security.nuntech.dev.br'
-const NUNTECH_HASH = '5ff40ff3a44a7003ec17b6875f83ccfcbda6e7731a84d229a77451c5b0faca14'
+const NUNTECH_HASH = '330f2aaa9eba9674cf57b7b4bb800c5576cf384b304869d02ab37596796c0439'
 
 function notFound(): Response {
   return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } })
